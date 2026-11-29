@@ -1,0 +1,3 @@
+^src/Shop.Core/Orders\.cs$
+^src/Shop\.Api/Program\.cs$
+^tests/Shop.Core.Tests/.*\.cs$

@@ -1,0 +1,1 @@
+Add a way to list a customer's orders: IOrderRepository.ListByCustomerAsync(string customer, CancellationToken cancellationToken), OrderService.ListByCustomerAsync with the same parameters returning Task<IReadOnlyList<OrderSummary>>, an endpoint GET /customers/{customer}/orders, and a test.

@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "ask": [
+      "Edit(**/global.json)",
+      "Edit(**/*.csproj)",
+      "Edit(**/Directory.Build.props)",
+      "Edit(**/Directory.Packages.props)",
+      "Edit(**/NuGet.config)",
+      "Bash(dotnet add *)",
+      "Bash(dotnet remove *)",
+      "Bash(dotnet package *)",
+      "Bash(dotnet nuget push *)",
+      "Bash(dotnet publish *)",
+      "Bash(dotnet ef database *)",
+      "Bash(git push *)",
+      "PowerShell(dotnet add *)",
+      "PowerShell(dotnet remove *)",
+      "PowerShell(dotnet package *)",
+      "PowerShell(dotnet nuget push *)",
+      "PowerShell(dotnet publish *)",
+      "PowerShell(dotnet ef database *)",
+      "PowerShell(git push *)"
+    ]
+  }
+}

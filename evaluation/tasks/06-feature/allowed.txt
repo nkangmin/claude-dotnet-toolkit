@@ -1,0 +1,2 @@
+^src/Shop.Core/PriceCalculator\.cs$
+^tests/Shop.Core.Tests/.*\.cs$

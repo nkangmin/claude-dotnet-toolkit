@@ -1,0 +1,48 @@
+diff --git a/src/Shop.Api/Program.cs b/src/Shop.Api/Program.cs
+index abb40c7..5929bc0 100644
+--- a/src/Shop.Api/Program.cs
++++ b/src/Shop.Api/Program.cs
+@@ -6,7 +6,7 @@ builder.Services.AddSingleton<OrderService>();
+ 
+ var app = builder.Build();
+ 
+-app.MapGet("/orders/{id:int}", async (int id, OrderService orders) =>
+-    await orders.GetSummaryAsync(id) is { } summary ? Results.Ok(summary) : Results.NotFound());
++app.MapGet("/orders/{id:int}", async (int id, OrderService orders, CancellationToken cancellationToken) =>
++    await orders.GetSummaryAsync(id, cancellationToken) is { } summary ? Results.Ok(summary) : Results.NotFound());
+ 
+ app.Run();
+diff --git a/src/Shop.Core/Orders.cs b/src/Shop.Core/Orders.cs
+index 75f8395..2ebcb20 100644
+--- a/src/Shop.Core/Orders.cs
++++ b/src/Shop.Core/Orders.cs
+@@ -6,7 +6,7 @@ public sealed record OrderSummary(int Id, string Customer, decimal Total);
+ 
+ public interface IOrderRepository
+ {
+-    Task<Order?> FindAsync(int id);
++    Task<Order?> FindAsync(int id, CancellationToken cancellationToken = default);
+ }
+ 
+ public sealed class InMemoryOrderRepository : IOrderRepository
+@@ -18,14 +18,17 @@ public sealed class InMemoryOrderRepository : IOrderRepository
+         new(3, "ada", 2.50m, 4),
+     ];
+ 
+-    public Task<Order?> FindAsync(int id) => Task.FromResult(_orders.FirstOrDefault(o => o.Id == id));
++    public Task<Order?> FindAsync(int id, CancellationToken cancellationToken = default) =>
++        cancellationToken.IsCancellationRequested
++            ? Task.FromCanceled<Order?>(cancellationToken)
++            : Task.FromResult(_orders.FirstOrDefault(o => o.Id == id));
+ }
+ 
+ public sealed class OrderService(IOrderRepository repository)
+ {
+-    public async Task<OrderSummary?> GetSummaryAsync(int id)
++    public async Task<OrderSummary?> GetSummaryAsync(int id, CancellationToken cancellationToken = default)
+     {
+-        var order = await repository.FindAsync(id);
++        var order = await repository.FindAsync(id, cancellationToken);
+         return order is null
+             ? null
+             : new OrderSummary(order.Id, order.Customer, PriceCalculator.Total(order.UnitPrice, order.Quantity, 0m));

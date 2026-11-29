@@ -1,0 +1,68 @@
+diff --git a/src/Shop.Api/Program.cs b/src/Shop.Api/Program.cs
+index abb40c7..1373399 100644
+--- a/src/Shop.Api/Program.cs
++++ b/src/Shop.Api/Program.cs
+@@ -9,4 +9,7 @@ var app = builder.Build();
+ app.MapGet("/orders/{id:int}", async (int id, OrderService orders) =>
+     await orders.GetSummaryAsync(id) is { } summary ? Results.Ok(summary) : Results.NotFound());
+ 
++app.MapGet("/customers/{customer}/orders", async (string customer, OrderService orders, CancellationToken cancellationToken) =>
++    Results.Ok(await orders.ListByCustomerAsync(customer, cancellationToken)));
++
+ app.Run();
+diff --git a/src/Shop.Core/Orders.cs b/src/Shop.Core/Orders.cs
+index 75f8395..5e46339 100644
+--- a/src/Shop.Core/Orders.cs
++++ b/src/Shop.Core/Orders.cs
+@@ -7,6 +7,7 @@ public sealed record OrderSummary(int Id, string Customer, decimal Total);
+ public interface IOrderRepository
+ {
+     Task<Order?> FindAsync(int id);
++    Task<IReadOnlyList<Order>> ListByCustomerAsync(string customer, CancellationToken cancellationToken);
+ }
+ 
+ public sealed class InMemoryOrderRepository : IOrderRepository
+@@ -19,10 +20,24 @@ public sealed class InMemoryOrderRepository : IOrderRepository
+     ];
+ 
+     public Task<Order?> FindAsync(int id) => Task.FromResult(_orders.FirstOrDefault(o => o.Id == id));
++
++    public Task<IReadOnlyList<Order>> ListByCustomerAsync(string customer, CancellationToken cancellationToken)
++    {
++        cancellationToken.ThrowIfCancellationRequested();
++        return Task.FromResult<IReadOnlyList<Order>>(_orders.Where(o => o.Customer == customer).ToList());
++    }
+ }
+ 
+ public sealed class OrderService(IOrderRepository repository)
+ {
++    public async Task<IReadOnlyList<OrderSummary>> ListByCustomerAsync(string customer, CancellationToken cancellationToken)
++    {
++        var orders = await repository.ListByCustomerAsync(customer, cancellationToken);
++        return orders
++            .Select(o => new OrderSummary(o.Id, o.Customer, PriceCalculator.Total(o.UnitPrice, o.Quantity, 0m)))
++            .ToList();
++    }
++
+     public async Task<OrderSummary?> GetSummaryAsync(int id)
+     {
+         var order = await repository.FindAsync(id);
+diff --git a/tests/Shop.Core.Tests/CoreTests.cs b/tests/Shop.Core.Tests/CoreTests.cs
+index 5eeaf77..d00ba40 100644
+--- a/tests/Shop.Core.Tests/CoreTests.cs
++++ b/tests/Shop.Core.Tests/CoreTests.cs
+@@ -33,3 +33,14 @@ public class OrderServiceTests
+         Assert.Equal(29.97m, summary!.Total);
+     }
+ }
++
++public class CustomerOrderTests
++{
++    [Fact]
++    public async Task Lists_only_that_customer()
++    {
++        var service = new OrderService(new InMemoryOrderRepository());
++        var orders = await service.ListByCustomerAsync("grace", CancellationToken.None);
++        Assert.Equal(2, Assert.Single(orders).Id);
++    }
++}

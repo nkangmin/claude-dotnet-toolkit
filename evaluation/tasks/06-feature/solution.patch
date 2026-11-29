@@ -1,0 +1,33 @@
+diff --git a/src/Shop.Core/PriceCalculator.cs b/src/Shop.Core/PriceCalculator.cs
+index 52a7a34..bed2381 100644
+--- a/src/Shop.Core/PriceCalculator.cs
++++ b/src/Shop.Core/PriceCalculator.cs
+@@ -8,4 +8,10 @@ public static class PriceCalculator
+         var raw = unitPrice * quantity * (1 - discountRate);
+         return Math.Round(raw, 2, MidpointRounding.AwayFromZero);
+     }
++
++    public static decimal TotalWithTax(decimal unitPrice, int quantity, decimal discountRate, decimal taxRate)
++    {
++        var raw = unitPrice * quantity * (1 - discountRate) * (1 + taxRate);
++        return Math.Round(raw, 2, MidpointRounding.AwayFromZero);
++    }
+ }
+diff --git a/tests/Shop.Core.Tests/CoreTests.cs b/tests/Shop.Core.Tests/CoreTests.cs
+index 5eeaf77..7265114 100644
+--- a/tests/Shop.Core.Tests/CoreTests.cs
++++ b/tests/Shop.Core.Tests/CoreTests.cs
+@@ -16,6 +16,13 @@ public class PriceCalculatorTests
+         Assert.Equal(0.13m, PriceCalculator.Total(0.125m, 1, 0m));
+ }
+ 
++public class TaxTests
++{
++    [Fact]
++    public void Adds_tax_after_discount() =>
++        Assert.Equal(9.90m, PriceCalculator.TotalWithTax(10m, 1, 0.1m, 0.1m));
++}
++
+ public class SlugifierTests
+ {
+     [Fact]

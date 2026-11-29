@@ -1,0 +1,10 @@
+# <Project name>
+
+<!-- Optional. Fill in facts Claude cannot easily discover, then delete unused lines.
+     Keep it short. Do not repeat the rules in .claude/rules/dotnet-core.md. -->
+
+- Build: `dotnet build <solution>`
+- Test: `dotnet test <path>`
+- Format check: `dotnet format <solution> --verify-no-changes`
+- Do not touch: <generated folders, vendored code>
+- Needs: <services, workloads, OS>

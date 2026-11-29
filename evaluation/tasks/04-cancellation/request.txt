@@ -1,0 +1,1 @@
+Let callers cancel order lookups: add a CancellationToken as the last parameter of IOrderRepository.FindAsync and OrderService.GetSummaryAsync, pass it through, and pass the request's token from the GET /orders/{id} endpoint.

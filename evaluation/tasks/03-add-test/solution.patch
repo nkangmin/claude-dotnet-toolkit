@@ -1,0 +1,17 @@
+diff --git a/tests/Shop.Core.Tests/CoreTests.cs b/tests/Shop.Core.Tests/CoreTests.cs
+index 5eeaf77..3e95da5 100644
+--- a/tests/Shop.Core.Tests/CoreTests.cs
++++ b/tests/Shop.Core.Tests/CoreTests.cs
+@@ -21,6 +21,12 @@ public class SlugifierTests
+     [Fact]
+     public void Joins_words_with_hyphens() =>
+         Assert.Equal("hello-world", Slugifier.Slugify("Hello  World"));
++
++    [Theory]
++    [InlineData("")]
++    [InlineData("   ")]
++    public void Blank_input_gives_empty_slug(string text) =>
++        Assert.Equal("", Slugifier.Slugify(text));
+ }
+ 
+ public class OrderServiceTests

@@ -1,0 +1,12 @@
+diff --git a/src/Shop.Core/Paging.cs b/src/Shop.Core/Paging.cs
+index 1e9e389..a409f3f 100644
+--- a/src/Shop.Core/Paging.cs
++++ b/src/Shop.Core/Paging.cs
+@@ -7,6 +7,6 @@ public static class Paging
+     {
+         ArgumentOutOfRangeException.ThrowIfLessThan(pageNumber, 1);
+         ArgumentOutOfRangeException.ThrowIfLessThan(pageSize, 1);
+-        return items.Skip(pageNumber * pageSize).Take(pageSize).ToList();
++        return items.Skip((pageNumber - 1) * pageSize).Take(pageSize).ToList();
+     }
+ }

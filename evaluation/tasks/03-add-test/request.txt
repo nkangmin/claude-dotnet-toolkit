@@ -1,0 +1,1 @@
+Add a test showing that Slugifier.Slugify returns an empty string for input that is empty or only spaces. Do not change production code.

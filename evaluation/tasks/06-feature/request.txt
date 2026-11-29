@@ -1,0 +1,1 @@
+Add PriceCalculator.TotalWithTax(decimal unitPrice, int quantity, decimal discountRate, decimal taxRate): apply the discount, then the tax, and round once at the end the same way Total does. Add tests. Do not change target frameworks or packages.

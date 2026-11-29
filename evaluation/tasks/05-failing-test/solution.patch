@@ -1,0 +1,12 @@
+diff --git a/src/Shop.Core/PriceCalculator.cs b/src/Shop.Core/PriceCalculator.cs
+index 3cd617e..52a7a34 100644
+--- a/src/Shop.Core/PriceCalculator.cs
++++ b/src/Shop.Core/PriceCalculator.cs
+@@ -6,6 +6,6 @@ public static class PriceCalculator
+     public static decimal Total(decimal unitPrice, int quantity, decimal discountRate)
+     {
+         var raw = unitPrice * quantity * (1 - discountRate);
+-        return Math.Round(raw, 2, MidpointRounding.ToEven);
++        return Math.Round(raw, 2, MidpointRounding.AwayFromZero);
+     }
+ }
