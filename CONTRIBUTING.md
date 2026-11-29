@@ -11,6 +11,7 @@
 `scripts/` installers; `tests/` installer tests; `evaluation/` tasks and checkers; `examples/` sample solution.
 
 ## Checks
+There is no CI in this repository yet, so these are run by hand.
 Run what applies and say in the pull request what you did not run.
 
 ```bash

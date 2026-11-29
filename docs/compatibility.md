@@ -5,11 +5,13 @@ Checked 2026-11-29.
 ## Tested
 macOS (x86_64), Bash 3.2, PowerShell 7.7.0, .NET SDK 10.0.404, Claude Code 2.1.332.
 Installer tests passed for both scripts and across them. `/context` showed the base core rule, the `aspnetcore` profile and both skills.
-Loading of the path-scoped rules was not observed.
+Path-scoped rules (one run each, `claude -p`, Haiku, session transcript inspected): reading a `.cs` file loaded `dotnet-async.md`,
+reading a `.csproj` loaded `dotnet-project-files.md`, and reading `README.md` loaded neither. Writing a new file without reading one was not tested.
 
 ## Not tested
 Windows, Linux, Windows PowerShell 5.1, other shells and Claude Code versions, the IDE/desktop/web surfaces,
-`shellcheck` and PSScriptAnalyzer, the GitHub Actions workflow.
+`shellcheck` and PSScriptAnalyzer.
+The repository currently has **no CI workflow**; run the checks in [CONTRIBUTING.md](../CONTRIBUTING.md) by hand.
 
 ## .NET versions
 Source: [.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).
