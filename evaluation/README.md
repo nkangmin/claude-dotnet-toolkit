@@ -1,7 +1,7 @@
-# Evaluation (experimental, not yet run)
+# Evaluation (experimental)
 
-**No baseline-versus-toolkit comparison has been run. Nothing here shows the toolkit improves results.**
-What is provided is a way to measure it.
+**Nothing here shows the toolkit improves results.** One reduced comparison has been run: [results-2026-11-30.md](results-2026-11-30.md).
+It does not meet the procedure below (2 repetitions instead of 5, three tasks, grading not blind).
 
 ## Files
 - `tasks/NN-name/`: `request.txt` (the prompt), optional `setup.patch` (start state), `solution.patch` (reference), `allowed.txt`, `hidden/` tests, or `rubric.md`

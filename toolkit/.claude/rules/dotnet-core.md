@@ -17,7 +17,8 @@ Repository-specific instructions (CLAUDE.md, AGENTS.md, CONTRIBUTING, CI files) 
 - Keep each step buildable.
 
 ## Verifying and reporting
-- Use the `dotnet-verify` skill after code changes.
+- After code changes, build and test. For a small change in one project, run the commands directly; use the `dotnet-verify` skill when the change spans projects or a public API, or when a build or test fails.
+- Run each `dotnet` command on its own, not chained with others, so each can be approved or refused separately.
 - Report the commands you ran, pass/fail, and what you did not run and why. Never describe an unrun check as passing.
 
 ## Safety

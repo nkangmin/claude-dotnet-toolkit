@@ -9,6 +9,7 @@ Apply these when the change touches async code or I/O. They are review questions
 
 - Are you adding a blocking call on async work (`.Result`, `.Wait()`, `GetAwaiter().GetResult()`, `Thread.Sleep`)? Blocking can deadlock where there is a single-threaded synchronization context (UI, classic ASP.NET).
 - Should the caller be able to cancel? Accept a `CancellationToken` where the surrounding code does, and pass it to every downstream call that takes one. Cancellation is cooperative. Adding a parameter to a public method or interface is a breaking change for callers and implementers.
+- A token that is accepted but ignored does nothing. Check that each implementation in this repository passes it on or checks it.
 - Do exceptions and cancellation reach the caller? Look for unawaited tasks; assigning a task to a variable or `_` can silence a warning without fixing the problem.
 - `async void` belongs to event handlers. Check framework-required signatures before changing one.
 - Do not wrap I/O-bound async APIs in `Task.Run`. `Task.Run` is for CPU-bound work.

@@ -3,8 +3,19 @@
 Free, open-source rules and skills that help [Claude Code](https://code.claude.com/docs/en/) work in C#/.NET repositories:
 look at the repository first, keep changes small, verify with the .NET CLI, and say what was not run.
 
-**Status: 0.1.0, experimental.** No comparison against Claude Code without the toolkit has been run, so no improvement is claimed.
+**Status: 0.1.0, experimental.** A small first comparison found **no improvement in task results, and higher time and token use**
+([results](evaluation/results-2026-11-30.md)). Read "Should you use this?" before installing.
 The files are guidance that the model can fail to follow; they are not enforcement.
+
+## Should you use this?
+On a small, clean repository, probably not for better code: in 12 runs, Claude Code without the toolkit passed 6/6 and with it 5/6,
+while the toolkit runs took about 42% longer and cost about 33% more.
+
+What did differ: toolkit runs said more consistently whether formatting was checked, and sometimes ran `dotnet format`.
+If you want that, a few lines in your own `CLAUDE.md` may be enough.
+
+The cases the toolkit is written for (large, legacy or multi-target repositories, untrusted code, weaker defaults than your own)
+have **not been measured**. Try it on a branch and compare for yourself.
 
 ## What gets installed
 | File (under `.claude/`) | Loaded |
@@ -115,7 +126,7 @@ Manual install: delete the files listed in the table above that you copied.
 See [docs/security.md](docs/security.md).
 
 ## Known limits
-- Effect on task success, time or tokens: **not measured**. See [evaluation/](evaluation/README.md).
+- Effect: only a 12-run experiment on one small repository, which showed no gain in task results. See [evaluation/](evaluation/README.md).
 - Tested only on macOS (Intel). Windows, Linux and Windows PowerShell 5.1 are untested.
 - Legacy non-SDK-style projects may not build with the `dotnet` CLI.
 - A rule can be ignored by the model; review diffs and test results.
