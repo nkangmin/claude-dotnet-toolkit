@@ -46,8 +46,9 @@ Confirm from project files that the framework and version are in use, then apply
 - **ASP.NET Core** (`Microsoft.NET.Sdk.Web` or an ASP.NET Core framework reference): middleware order; DI lifetimes (no scoped service captured by a singleton); authentication and authorization on new endpoints; request validation; request cancellation; consistent error responses.
 - **Libraries and multi-targeted projects:** source, binary, and behavioral compatibility; every `TargetFramework`; trimming or AOT warnings when the project declares those requirements.
 
-## Performance and model work
+## When to read a reference
 
+- Before delegating to subagents or choosing a model or effort for one: read [references/delegation.md](references/delegation.md). Small or tightly coupled changes need no delegation.
 - Performance, memory, throughput, or latency work: read [references/performance.md](references/performance.md) first.
 - Machine learning, Hugging Face, ONNX, or any model inference, only when the repository already uses it or the user asks for it: read [references/model-inference.md](references/model-inference.md) first.
 
