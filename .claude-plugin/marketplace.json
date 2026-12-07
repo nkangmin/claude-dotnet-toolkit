@@ -1,0 +1,12 @@
+{
+  "name": "dotnet-toolkit",
+  "description": "Self-hosted marketplace for the Claude Dotnet Toolkit plugin. Not affiliated with or reviewed by Anthropic.",
+  "owner": { "name": "Claude Dotnet Toolkit contributors" },
+  "plugins": [
+    {
+      "name": "dotnet-csharp",
+      "source": "./plugins/dotnet-csharp",
+      "description": "Engineering guidance for C# and .NET repositories."
+    }
+  ]
+}

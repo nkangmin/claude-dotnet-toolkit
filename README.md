@@ -112,6 +112,10 @@ Ask as usual. To call a skill directly: `/dotnet-survey` or `/dotnet-verify`.
 `/dotnet-modernize` works on a new branch and checks build and tests after each stage. It needs the .NET SDK and a clean git tree.
 It changes many files; review the branch before merging. Its effect has not been measured.
 
+## Plugin (separate from the installer)
+The `dotnet-csharp` plugin ships one engineering skill and is independent of the files above:
+[plugins/dotnet-csharp](plugins/dotnet-csharp/README.md). Release notes: [docs/plugin-release.md](docs/plugin-release.md).
+
 ## Uninstall
 ```bash
 bash TOOLKIT/scripts/install.sh uninstall --dry-run

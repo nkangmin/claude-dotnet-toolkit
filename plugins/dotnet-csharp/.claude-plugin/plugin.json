@@ -1,0 +1,10 @@
+{
+  "name": "dotnet-csharp",
+  "version": "0.1.0",
+  "description": "Engineering guidance for C# and .NET repositories: understand, change, debug, review, verify and optimize.",
+  "author": { "name": "Claude Dotnet Toolkit contributors" },
+  "homepage": "https://github.com/nkangmin/claude-dotnet-toolkit",
+  "repository": "https://github.com/nkangmin/claude-dotnet-toolkit",
+  "license": "MIT",
+  "keywords": ["dotnet", "csharp"]
+}

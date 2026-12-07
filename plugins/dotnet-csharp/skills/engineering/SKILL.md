@@ -1,5 +1,5 @@
 ---
-name: dotnet-csharp-engineering
+name: engineering
 description: Use when working on C# or .NET code or project files - understanding a .NET codebase, implementing a change, debugging, reviewing, fixing build or test failures, optimizing performance, or integrating a machine-learning model into a .NET application.
 ---
 
