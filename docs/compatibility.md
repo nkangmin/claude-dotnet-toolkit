@@ -11,7 +11,8 @@ reading a `.csproj` loaded `dotnet-project-files.md`, and reading `README.md` lo
 ## Not tested
 Windows, Linux, Windows PowerShell 5.1, other shells and Claude Code versions, the IDE/desktop/web surfaces,
 `shellcheck` and PSScriptAnalyzer.
-The repository currently has **no CI workflow**; run the checks in [CONTRIBUTING.md](../CONTRIBUTING.md) by hand.
+A [CI workflow](../.github/workflows/ci.yml) covers installer tests on Ubuntu and macOS, an installer smoke test on Windows
+and `shellcheck`; no results from it are recorded here yet, so those items stay listed as not tested.
 
 ## .NET versions
 Source: [.NET support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core).

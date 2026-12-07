@@ -11,8 +11,9 @@
 `scripts/` installers; `tests/` installer tests; `evaluation/` tasks and checkers; `examples/` sample solution.
 
 ## Checks
-There is no CI in this repository yet, so these are run by hand.
-Run what applies and say in the pull request what you did not run.
+CI ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs these on pushes and pull requests, plus a Windows installer smoke test,
+`shellcheck`, JSON checks, and `dotnet test` and `dotnet format --verify-no-changes` on the sample.
+Before a pull request, run what applies and say in the pull request what you did not run.
 
 ```bash
 bash tests/test-install.sh sh
