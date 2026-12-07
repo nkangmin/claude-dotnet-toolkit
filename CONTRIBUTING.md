@@ -6,6 +6,25 @@
 - `install.sh` and `install.ps1` must behave the same. `install.sh` must work with Bash 3.2.
 - Do not claim an improvement without results from `evaluation/`, including failures.
 
+## The `dotnet-csharp` plugin
+Files are in `plugins/dotnet-csharp/`. For a change there:
+
+```bash
+claude plugin validate plugins/dotnet-csharp --strict
+```
+
+Then run the eval cases the change can affect (add `--case <name>`; the full command and last results are in
+[docs/plugin-release.md](docs/plugin-release.md)), and the whole suite before a release. Evals use your model quota.
+If you cannot run them, say so. A new capability needs a case that should use it; a change to the skill description
+also needs the negative case `unrelated-python`.
+
+A change to the skill description, agent or model definitions, permissions, dependencies, hooks or install steps is
+release-impacting: raise `version`, add a `CHANGELOG.md` entry, and describe any migration. Do not rename the plugin
+without a `renames` entry in `marketplace.json`.
+
+Review looks at correctness, security, compatibility, evidence, scope, added context cost, and whether a new agent or
+reference is justified.
+
 ## Where things are
 `toolkit/.claude/` installed files; `profiles/` optional rules (a new profile must also be added to both scripts);
 `scripts/` installers; `tests/` installer tests; `evaluation/` tasks and checkers; `examples/` sample solution.

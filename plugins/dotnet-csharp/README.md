@@ -11,6 +11,9 @@ repository's SDK, target frameworks and commands first, keep changes in scope, v
   Extra references load only for performance, model inference and delegation tasks.
 - Framework-specific checks cover ASP.NET Core and libraries or multi-targeted projects only.
 - It is guidance the model can fail to follow, not enforcement. No measured improvement in results is claimed.
+- It does not replace your project's documentation, build, tests or review.
+- Nothing requires a particular model, Hugging Face account, hosted service, GPU or extra dependency. Performance,
+  model and delegation guidance applies only when the task calls for it.
 
 ## Requirements
 
@@ -30,7 +33,9 @@ and fetches nothing itself, and Claude Code's normal permission prompts apply. T
 into the eval's temporary directory. Following the skill may lead Claude to propose `dotnet` commands, which execute
 code from your repository and its packages.
 
-Inspect a plugin before installing it: every file here is plain text. After installing, `claude plugin details
+The skill and agent are instructions that influence which tools Claude uses and how.
+
+Inspect a plugin before installing it: every file here is plain text, and the repository is the source of truth. After installing, `claude plugin details
 dotnet-csharp@dotnet-toolkit` lists the components and their estimated context cost.
 
 ## Install
@@ -60,6 +65,16 @@ Claude can load the skill by itself for .NET tasks. To invoke it directly, in a 
 /dotnet-csharp:engineering
 ```
 
+Automatic loading is not guaranteed; small tasks often run without the skill. To stop Claude from loading it by
+itself, either disable the plugin (below) or add a deny rule to your Claude Code settings. The rule also blocks
+Claude's own use of the skill in every task:
+
+```json
+{ "permissions": { "deny": ["Skill(dotnet-csharp:engineering)"] } }
+```
+
+The `skillOverrides` setting does not apply to plugin skills.
+
 ## Update
 
 Auto-update is off by default for third-party marketplaces. Update explicitly, then restart Claude Code.
@@ -73,6 +88,38 @@ claude plugin update dotnet-csharp@dotnet-toolkit
 ```
 
 Releases are identified by `version` in `.claude-plugin/plugin.json`; an unchanged version means no update.
+Before 1.0, any release may change behavior; changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## Roll back
+
+There is no rollback command and no release tag yet. Check out the earlier commit in a separate clone and install
+from that folder:
+
+```bash
+git clone https://github.com/nkangmin/claude-dotnet-toolkit.git dotnet-toolkit-previous
+```
+
+```bash
+git -C dotnet-toolkit-previous checkout 96e6a88
+```
+
+```bash
+claude plugin uninstall dotnet-csharp@dotnet-toolkit
+```
+
+```bash
+claude plugin marketplace remove dotnet-toolkit
+```
+
+```bash
+claude plugin marketplace add ./dotnet-toolkit-previous
+```
+
+```bash
+claude plugin install dotnet-csharp@dotnet-toolkit
+```
+
+`96e6a88` is version 0.1.0. A folder marketplace is read in place, so keep the clone.
 
 ## Disable or uninstall
 
@@ -86,12 +133,22 @@ claude plugin uninstall dotnet-csharp@dotnet-toolkit
 
 ## Compatibility
 
-Validated, installed from a local marketplace path and evaluated with the Claude Code 2.1.332 CLI on macOS. Installing from the GitHub address has not been tested. No minimum version is declared. Other operating systems and
+Validated, installed from a local marketplace path and evaluated with the Claude Code 2.1.332 CLI on macOS. Installing from the GitHub address has not been tested.
+
+| | Tested | Not tested |
+|---|---|---|
+| Claude Code | 2.1.332 CLI | Other versions, desktop app, IDE, web |
+| OS | macOS | Linux, Windows |
+| .NET | None: evals ran without a shell | Every SDK and target framework |
+| Model provider | The maintainer's default, `sonnet` | Other providers and models | No minimum version is declared. Other operating systems and
 surfaces (desktop app, IDE extensions, web) have not been tested.
 
 ## Support
 
-Open an issue at <https://github.com/nkangmin/claude-dotnet-toolkit/issues>.
+Open an issue at <https://github.com/nkangmin/claude-dotnet-toolkit/issues> with the Claude Code version, plugin
+version, model provider if not the default, steps to reproduce, and expected and actual behavior. Remove secrets,
+private source, personal data, tokens and production logs. Issues are public and no private reporting channel is
+documented, so do not post exploit details of a security problem there. No response time is promised.
 
 ## License
 

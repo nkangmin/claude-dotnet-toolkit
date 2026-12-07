@@ -15,6 +15,7 @@ answers 404 to anonymous requests, so others cannot add it yet. Nothing has been
 
 Raise `version` in `plugins/dotnet-csharp/.claude-plugin/plugin.json` for every release; users keep the old copy otherwise.
 Do not rename the plugin once published.
+Add a `CHANGELOG.md` entry. No tag or release automation exists.
 
 To move the package to its own repository, copy the contents of `plugins/dotnet-csharp/` to its root, add
 `.claude-plugin/marketplace.json` with `"source": "./"`, and update the URLs in `plugin.json` and `README.md`.
@@ -37,13 +38,24 @@ Reviewer-facing description:
 > One skill and one read-only review agent that guide Claude through C#/.NET engineering tasks: inspect the repository's real SDK and
 > commands, keep changes scoped, verify, and report what was not run. No hooks, MCP servers or network access; the only scripts set up eval fixtures.
 
+## Status (2026-12-07)
+
+| Status | State |
+|---|---|
+| Structurally valid | Yes (`validate --strict`); the directory profile fails on the missing icon |
+| Locally installable | Yes, from a folder marketplace |
+| Behaviorally evaluated | Partly: 5 cases, 1–2 runs each, no `dotnet` build or test |
+| Distribution-ready | No: repository not publicly readable |
+| Submitted or listed | No |
+| Approved or endorsed | No |
+
 ## Evaluation (2026-12-07, version 0.2.0)
 
 ```bash
 claude plugin eval plugins/dotnet-csharp --scaffold --trust-plugin --no-publish --allow-tools Edit --model sonnet --runs 1
 ```
 
-Claude Code 2.1.332, Sonnet, no shell access, so nothing was built or tested. One run per cell unless noted.
+Plugin content as of commit `1dc89a5`. Claude Code 2.1.332, Sonnet, no shell access, so nothing was built or tested. One run per cell unless noted.
 
 | Case | With plugin | Without | Skill loaded by itself |
 |---|---|---|---|
