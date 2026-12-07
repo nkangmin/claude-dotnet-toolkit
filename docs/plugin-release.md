@@ -1,6 +1,6 @@
 # Releasing the `dotnet-csharp` plugin
 
-Checked against the Claude Code documentation on 2026-12-07. Version 0.1.0 is on `origin/main`, but the repository
+Checked against the Claude Code documentation on 2026-12-07. Version 0.2.0 is on `origin/main`, but the repository
 answers 404 to anonymous requests, so others cannot add it yet. Nothing has been tagged, released or submitted.
 
 ## Distribution paths

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (not yet released)
+## 0.2.0 (2026-12-07, on `main`, not tagged)
 
 - Added the read-only `dotnet-reviewer` agent.
 - Changed the skill description, so automatic loading behaves differently.
