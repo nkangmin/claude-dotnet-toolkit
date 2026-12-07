@@ -1,0 +1,57 @@
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  installers:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: bash tests/test-install.sh sh
+      - run: bash tests/test-install.sh ps1
+      - run: bash tests/test-install.sh cross
+  windows-smoke:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $repo = Join-Path $env:RUNNER_TEMP 'smoke repo'
+          New-Item -ItemType Directory -Path (Join-Path $repo '.git') | Out-Null
+          Set-Location $repo
+          $install = Join-Path $env:GITHUB_WORKSPACE 'scripts/install.ps1'
+          & $install -DryRun
+          if (Test-Path .claude) { throw 'dry run wrote files' }
+          & $install -Profiles aspnetcore
+          & $install -Action verify
+          & $install -Action uninstall
+          if (Test-Path .claude/rules/dotnet-core.md) { throw 'uninstall left files' }
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: shellcheck --severity=warning scripts/install.sh tests/test-install.sh evaluation/*.sh
+      - run: jq empty extras/settings.ask.example.json examples/SampleShop/global.json
+  sample-and-evaluation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test examples/SampleShop/SampleShop.slnx
+      - run: dotnet format examples/SampleShop/SampleShop.slnx --verify-no-changes
+      - run: bash evaluation/selftest.sh
