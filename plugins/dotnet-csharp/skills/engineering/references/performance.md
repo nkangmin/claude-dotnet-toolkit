@@ -18,12 +18,14 @@ The goal is better useful throughput or latency inside the deployment's CPU and 
 
 ## Low-level techniques
 
-Pooling, `Span<T>` / `Memory<T>`, SIMD, `unsafe`, native code, and hardware acceleration each need all of:
+Pooling (including `ArrayPool<T>`), `Span<T>` / `Memory<T>`, `System.IO.Pipelines`, `ValueTask`, caching, SIMD, Native AOT, `unsafe`, native code, and hardware acceleration each need all of:
 
 - evidence that this path matters;
 - support on every target framework, OS, and architecture, with a fallback where hardware varies;
 - clear ownership (a pooled buffer is returned once and never used afterwards);
 - a gain worth the added complexity.
+
+`ValueTask` may be consumed only once. Native AOT and trimming restrict reflection and dynamic code, so check the dependencies first.
 
 ## Compare before claiming
 

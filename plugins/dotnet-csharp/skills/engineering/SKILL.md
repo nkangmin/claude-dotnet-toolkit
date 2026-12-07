@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use before any task that touches C# or .NET code or project files (.cs, .csproj, .sln, .slnx, MSBuild, NuGet, dotnet CLI), including small bug fixes - explaining, implementing, debugging, reviewing, build or test failures, performance, or model inference in a .NET application. Not for code in other languages.
+description: Load this first whenever the code involved is C# or .NET (.cs, .csproj, .sln, .slnx files, MSBuild, NuGet, dotnet CLI, ASP.NET Core), even if the user does not name the language and even for a one-line bug fix. Covers fixing, implementing, debugging, reviewing, explaining, build or test failures, performance, and model inference. It holds the checks for target framework and language version that a small edit can break. Not for code in other languages.
 ---
 
 # .NET and C# engineering
@@ -19,7 +19,9 @@ The user's request and the repository's own guidance override this skill. Facts 
 | Target frameworks and platforms | `.csproj`, `Directory.Build.props` / `.targets` |
 | C# version, nullable, warnings | `LangVersion` (if unset, the target framework decides), `Nullable`, `TreatWarningsAsErrors` |
 | Analyzers and style | `.editorconfig`, `.globalconfig`, `AnalysisLevel`, analyzer packages |
-| Packages and feeds | `Directory.Packages.props`, `NuGet.config`, `packages.lock.json` |
+| Packages, versions and feeds | `.csproj`, `Directory.Packages.props`, `NuGet.config`, `packages.lock.json` |
+| Hosting model and architecture | entry point, host builder, project references |
+| Deployment environment and limits | Dockerfiles, deployment manifests, CI, configuration files |
 | Real build and test commands | CI files and build scripts |
 
 - Ask a question only when missing information blocks an important decision. Otherwise state the assumption and continue.
@@ -35,6 +37,8 @@ The user's request and the repository's own guidance override this skill. Facts 
   - **Ownership:** know who disposes each `IDisposable` / `IAsyncDisposable`.
   - **Concurrency:** identify shared mutable state and what is not thread-safe.
   - **Public contracts:** adding a parameter or interface member, renaming, or changing defaults can break callers.
+  - **Security and privacy:** validate untrusted input; keep secrets and personal data out of source, logs and error responses.
+  - **Observability:** keep the logs, metrics and traces operators rely on.
 - Avoid new dependencies, abstractions, rewrites, and warning suppressions the task does not need. Ask before adding or upgrading a package, or changing the SDK, target frameworks, or `LangVersion`.
 - Do not hand-edit generated code.
 - Explain any behavior change that goes beyond the request.

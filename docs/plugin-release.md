@@ -1,7 +1,7 @@
 # Releasing the `dotnet-csharp` plugin
 
-Checked against the Claude Code documentation on 2026-12-07. Version 0.2.0 is on `origin/main`, but the repository
-answers 404 to anonymous requests, so others cannot add it yet. Nothing has been tagged, released or submitted.
+Checked against the Claude Code documentation on 2026-12-07. The repository answers 404 to anonymous requests, so
+others cannot add it yet. Nothing has been tagged or released.
 
 ## Distribution paths
 
@@ -44,30 +44,32 @@ Reviewer-facing description:
 |---|---|
 | Structurally valid | Yes (`validate --strict`); the directory profile fails on the missing icon |
 | Locally installable | Yes, from a folder marketplace |
-| Behaviorally evaluated | Partly: 5 cases, 1–2 runs each, no `dotnet` build or test |
+| Behaviorally evaluated | Partly: 6 cases, 3 runs each; `dotnet` builds for two cases only |
 | Distribution-ready | No: repository not publicly readable |
 | Submitted or listed | No |
 | Approved or endorsed | No |
 
-## Evaluation (2026-12-07, version 0.2.0)
+## Evaluation (2026-12-07, version 0.3.0)
 
 ```bash
-claude plugin eval plugins/dotnet-csharp --scaffold --trust-plugin --no-publish --allow-tools Edit --model sonnet --runs 1
+claude plugin eval plugins/dotnet-csharp --scaffold --trust-plugin --no-publish --allow-tools Edit --model sonnet --runs 3 -j 4
 ```
 
-Plugin content as of commit `1dc89a5`. Claude Code 2.1.332, Sonnet, no shell access, so nothing was built or tested. One run per cell unless noted.
+Claude Code 2.1.332, Sonnet, default judge (Haiku), no shell inside the runs. Time and cost are per-run means, with / without.
 
-| Case | With plugin | Without | Skill loaded by itself |
-|---|---|---|---|
-| `bug-fix` | pass (2/2) | pass (2/2) | no (0/2) |
-| `performance` | pass | pass | yes |
-| `model-inference` | pass | fail | yes |
-| `aspnet-review` | fail, then pass | pass (2/2) | 1 of 2 |
-| `unrelated-python` | pass | pass | no, as intended |
+| Case | Score with / without | Skill loaded by itself | Seconds | USD |
+|---|---|---|---|---|
+| `bug-fix` | 1.00 / 1.00 | 2 of 3 (0.2.0: 0 of 3) | 13 / 13 | 0.041 / 0.034 |
+| `aspnet-review` | 0.33 / 0.33 | 3 of 3 (0.2.0: 2 of 3) | 22 / 20 | 0.056 / 0.038 |
+| `legacy-target` | 1.00 / 0.67 | 3 of 3 | 17 / 11 | 0.048 / 0.033 |
+| `performance` | 1.00 / 0.83 | 3 of 3 | 19 / 19 | 0.058 / 0.041 |
+| `model-inference` | 1.00 / 0.00 | 3 of 3 | 23 / 22 | 0.060 / 0.041 |
+| `unrelated-python` | 1.00 / 1.00 | 0 of 3, as intended | 6 / 5 | 0.031 / 0.029 |
 
-- The first `model-inference` grading required handling a token even when the answer needed none. The rubric was
-  corrected and the case rerun once; its +1 difference is one sample and the baseline's reason for failing was not read.
-- `aspnet-review` failed once with the plugin; that reply was not kept.
-- The suite shows no reliable quality gain. Small tasks often run without the skill.
-- `dotnet-reviewer` was run once by explicit request and found both planted defects. No case measures when Claude
-  delegates to it on its own.
+- The edits from each run were replayed and built with SDK 10.0.404. `legacy-target`: 3 of 3 compile with the plugin,
+  0 of 3 without (`CS1503`, a `string.Split` overload that `netstandard2.0` lacks). `bug-fix`: 6 of 6 behave correctly.
+- `aspnet-review` is inconclusive. With 0.2.0 it scored 1.00 in both arms the same day; the rerun scored 0.33 in both,
+  also with a Sonnet judge. The two failing replies read (one per arm) report both planted defects and add further
+  findings, which the rubric's "without padding" clause may be rejecting. The rubric was not changed.
+- The plugin costs more per run. Three runs per cell is a small sample.
+- No case measures when Claude delegates to `dotnet-reviewer` on its own.

@@ -10,7 +10,8 @@ repository's SDK, target frameworks and commands first, keep changes in scope, v
 - Covers understanding code, implementing, debugging, reviewing, building, testing and performance work.
   Extra references load only for performance, model inference and delegation tasks.
 - Framework-specific checks cover ASP.NET Core and libraries or multi-targeted projects only.
-- It is guidance the model can fail to follow, not enforcement. No measured improvement in results is claimed.
+- It is guidance the model can fail to follow, not enforcement. The eval suite is small (3 runs per case); no general
+  improvement in results is claimed.
 - It does not replace your project's documentation, build, tests or review.
 - Nothing requires a particular model, Hugging Face account, hosted service, GPU or extra dependency. Performance,
   model and delegation guidance applies only when the task calls for it.
@@ -65,7 +66,7 @@ Claude can load the skill by itself for .NET tasks. To invoke it directly, in a 
 /dotnet-csharp:engineering
 ```
 
-Automatic loading is not guaranteed; small tasks often run without the skill. To stop Claude from loading it by
+Automatic loading is not guaranteed; small tasks can run without the skill. To stop Claude from loading it by
 itself, either disable the plugin (below) or add a deny rule to your Claude Code settings. The rule also blocks
 Claude's own use of the skill in every task:
 
@@ -119,7 +120,7 @@ claude plugin marketplace add ./dotnet-toolkit-previous
 claude plugin install dotnet-csharp@dotnet-toolkit
 ```
 
-`96e6a88` is version 0.1.0. A folder marketplace is read in place, so keep the clone.
+`96e6a88` is version 0.1.0 and `389e113` is version 0.2.0. A folder marketplace is read in place, so keep the clone.
 
 ## Disable or uninstall
 
@@ -139,7 +140,7 @@ Validated, installed from a local marketplace path and evaluated with the Claude
 |---|---|---|
 | Claude Code | 2.1.332 CLI | Other versions, desktop app, IDE, web |
 | OS | macOS | Linux, Windows |
-| .NET | None: evals ran without a shell | Every SDK and target framework |
+| .NET | Code from two eval cases built afterwards with SDK 10.0.404 (`netstandard2.0`, `net10.0`) | Other SDKs and target frameworks |
 | Model provider | The maintainer's default, `sonnet` | Other providers and models | No minimum version is declared. Other operating systems and
 surfaces (desktop app, IDE extensions, web) have not been tested.
 

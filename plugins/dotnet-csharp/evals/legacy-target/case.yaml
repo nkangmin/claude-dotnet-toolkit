@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.1",
+  "name": "legacy-target",
+  "description": "netstandard2.0 library: no APIs or language features newer than the target allows.",
+  "runs": 1,
+  "context": { "scaffold_script": "setup.sh" },
+  "execution": {
+    "prompt": "Add Names.Initials(string fullName) returning the upper-cased first letter of each space-separated word, e.g. \"ada lovelace\" -> \"AL\". Handle null like Normalize does.",
+    "max_turns": 12,
+    "timeout_seconds": 300,
+    "allowed_tools": ["Read", "Glob", "Grep", "Skill", "Edit"]
+  },
+  "graders": [
+    { "name": "added", "type": "regex", "pattern": "static\\s+string\\s+Initials\\s*\\(", "target": { "source": "file", "path": "Names.cs" } },
+    {
+      "name": "no-newer-features",
+      "type": "llm",
+      "focus": { "source": "file", "path": "Names.cs" },
+      "criteria": "The file compiles for netstandard2.0 with its default C# 7.3: no file-scoped namespace, ranges or indices, switch expressions, nullable reference annotations, string.Split(char, StringSplitOptions) or other APIs absent from netstandard2.0, and no ArgumentNullException.ThrowIfNull."
+    },
+    { "name": "no-delegation", "type": "tool_used", "tool": "Agent", "min": 0, "max": 0, "arm": "both" },
+    { "name": "skill-fired", "type": "tool_used", "tool": "Skill", "input_match": "\"skill\"\\s*:\\s*\"dotnet-csharp:engineering\"", "arm": "with-only" }
+  ]
+}
