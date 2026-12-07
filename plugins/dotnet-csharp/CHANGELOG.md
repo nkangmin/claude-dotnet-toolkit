@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 (2026-12-08, not tagged)
+
+- Moved the eval cases and their setup scripts out of the plugin folder, which the plugin directory requires.
+- Moved the rollback steps to the maintainer notes.
+
+The skill and agent are unchanged.
+
 ## 0.3.0 (2026-12-07, not tagged)
 
 - Changed the skill description so it loads more often on small C# fixes; automatic loading behaves differently.

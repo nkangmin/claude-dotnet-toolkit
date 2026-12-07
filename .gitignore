@@ -2,3 +2,4 @@ bin/
 obj/
 .DS_Store
 *.base
+evaluation/plugin-evals/results/

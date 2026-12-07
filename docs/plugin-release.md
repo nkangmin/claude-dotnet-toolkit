@@ -20,13 +20,20 @@ Add a `CHANGELOG.md` entry. No tag or release automation exists.
 To move the package to its own repository, copy the contents of `plugins/dotnet-csharp/` to its root, add
 `.claude-plugin/marketplace.json` with `"source": "./"`, and update the URLs in `plugin.json` and `README.md`.
 
+## Rolling back
+
+Clone the repository into a separate folder, check out the earlier commit (`96e6a88` is 0.1.0, `389e113` is 0.2.0),
+uninstall the plugin, remove the `dotnet-toolkit` marketplace, add the clone's folder as the marketplace and install
+again. A folder marketplace is read in place, so keep the clone.
+
 ## Pre-submission checklist
 
 - [ ] The repository is public and the submitting GitHub account has push access; the Claude GitHub App is installed.
 - [ ] A paid claude.ai plan with permission to submit (Team and Enterprise: an Owner or a delegated role).
 - [ ] `claude plugin validate plugins/dotnet-csharp --strict` passes; run the portal's Validate step too.
 - [ ] Name, version, description, author and URLs are what the owner wants published.
-- [ ] Icon (`validate --strict --profile directory` fails without it): a square PNG, 512 to 2048 px, at `.claude-plugin/icon.png` before the first submission.
+- [ ] Icon (optional; a warning without it): a square PNG, 512 to 2048 px, at `.claude-plugin/icon.png`. It can only be set the first time the plugin is saved or submitted.
+- [ ] No scripts or eval cases inside the plugin folder: the portal blocks them for organizations that are not Verified. Cases are in `evaluation/plugin-evals/`.
 - [ ] `LICENSE` and the copyright holder are confirmed by the owner.
 - [ ] No secrets, personal data, `.DS_Store`, symlinks or binaries in the plugin directory.
 - [ ] The README describes everything the plugin runs, sends or fetches (currently nothing).
@@ -36,13 +43,13 @@ To move the package to its own repository, copy the contents of `plugins/dotnet-
 Reviewer-facing description:
 
 > One skill and one read-only review agent that guide Claude through C#/.NET engineering tasks: inspect the repository's real SDK and
-> commands, keep changes scoped, verify, and report what was not run. No hooks, MCP servers or network access; the only scripts set up eval fixtures.
+> commands, keep changes scoped, verify, and report what was not run. No hooks, MCP servers or network access; no scripts.
 
 ## Status (2026-12-07)
 
 | Status | State |
 |---|---|
-| Structurally valid | Yes (`validate --strict`); the directory profile fails on the missing icon |
+| Structurally valid | Yes (`validate --strict`); the directory profile warns about the missing icon |
 | Locally installable | Yes, from a folder marketplace |
 | Behaviorally evaluated | Partly: 6 cases, 3 runs each; `dotnet` builds for two cases only |
 | Distribution-ready | No: repository not publicly readable |
@@ -52,7 +59,7 @@ Reviewer-facing description:
 ## Evaluation (2026-12-07, version 0.3.0)
 
 ```bash
-claude plugin eval plugins/dotnet-csharp --scaffold --trust-plugin --no-publish --allow-tools Edit --model sonnet --runs 3 -j 4
+bash evaluation/plugin-eval.sh --allow-tools Edit --model sonnet --runs 3 -j 4
 ```
 
 Claude Code 2.1.332, Sonnet, default judge (Haiku), no shell inside the runs. Time and cost are per-run means, with / without.

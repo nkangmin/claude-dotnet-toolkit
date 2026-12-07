@@ -26,13 +26,10 @@ Claude Code with plugin support. The .NET SDK your repository needs, if Claude i
 |---|---|
 | `skills/engineering/` | The skill and three on-demand references (performance, model inference, delegation) |
 | `agents/dotnet-reviewer.md` | Read-only reviewer (`Read`, `Grep`, `Glob`; model `sonnet`), invoked as `dotnet-csharp:dotnet-reviewer` |
-| `evals/` | Behavior test cases for maintainers; not loaded in normal use |
 
-No hooks, MCP or LSP servers, `bin/`, dependencies, telemetry, external services or model downloads. The plugin sends
-and fetches nothing itself, and Claude Code's normal permission prompts apply. The only scripts are
-`evals/*/setup.sh`: they run only when you start `claude plugin eval` with `--scaffold`, and write small sample files
-into the eval's temporary directory. Following the skill may lead Claude to propose `dotnet` commands, which execute
-code from your repository and its packages.
+No hooks, MCP or LSP servers, `bin/`, scripts, dependencies, telemetry, external services or model downloads. The
+plugin sends and fetches nothing itself, and Claude Code's normal permission prompts apply. Following the skill may lead
+Claude to propose `dotnet` commands, which execute code from your repository and its packages.
 
 The skill and agent are instructions that influence which tools Claude uses and how.
 
@@ -93,34 +90,8 @@ Before 1.0, any release may change behavior; changes are listed in [CHANGELOG.md
 
 ## Roll back
 
-There is no rollback command and no release tag yet. Check out the earlier commit in a separate clone and install
-from that folder:
-
-```bash
-git clone https://github.com/nkangmin/claude-dotnet-toolkit.git dotnet-toolkit-previous
-```
-
-```bash
-git -C dotnet-toolkit-previous checkout 96e6a88
-```
-
-```bash
-claude plugin uninstall dotnet-csharp@dotnet-toolkit
-```
-
-```bash
-claude plugin marketplace remove dotnet-toolkit
-```
-
-```bash
-claude plugin marketplace add ./dotnet-toolkit-previous
-```
-
-```bash
-claude plugin install dotnet-csharp@dotnet-toolkit
-```
-
-`96e6a88` is version 0.1.0 and `389e113` is version 0.2.0. A folder marketplace is read in place, so keep the clone.
+There is no rollback command and no release tag yet. Earlier versions stay in the repository history; the steps are in
+the [release notes for maintainers](https://github.com/nkangmin/claude-dotnet-toolkit/blob/main/docs/plugin-release.md#rolling-back).
 
 ## Disable or uninstall
 
