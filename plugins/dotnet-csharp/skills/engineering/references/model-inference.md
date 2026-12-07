@@ -14,7 +14,7 @@ Compare on privacy, latency, availability, deployment, licensing, and cost.
 
 - Read the model card: intended task, architecture, tokenizer and preprocessing, formats, license, access conditions, known limitations.
 - Confirm the license permits the intended commercial, internal, or redistributed use. Gating and usage restrictions are requirements; never bypass access controls.
-- Pin a specific revision or immutable artifact where practical. Record model id, revision, conversion steps, and configuration.
+- Pin a specific revision or immutable artifact where practical, and verify downloaded files against published hashes. Record model id, revision, conversion steps, and configuration.
 - Treat model files and custom model code as untrusted input. Execute or load custom code only after its source is reviewed and the user authorizes that trust.
 - Keep tokens and credentials in the project's secret management, with the narrowest scope. Never put them in source, logs, errors, or build output. Gated models need authentication and sometimes prior approval.
 - Send private data, prompts, documents, or user content to an external service only when the product design and the user's authorization allow it.

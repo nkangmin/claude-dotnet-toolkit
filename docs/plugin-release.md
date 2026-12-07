@@ -1,6 +1,7 @@
 # Releasing the `dotnet-csharp` plugin
 
-Checked against the Claude Code documentation on 2026-12-07. Nothing here has been pushed, released or submitted.
+Checked against the Claude Code documentation on 2026-12-07. Version 0.1.0 is on `origin/main`, but the repository
+answers 404 to anonymous requests, so others cannot add it yet. Nothing has been tagged, released or submitted.
 
 ## Distribution paths
 
@@ -21,10 +22,10 @@ To move the package to its own repository, copy the contents of `plugins/dotnet-
 ## Pre-submission checklist
 
 - [ ] The repository is public and the submitting GitHub account has push access; the Claude GitHub App is installed.
-- [ ] A paid claude.ai plan with permission to submit.
+- [ ] A paid claude.ai plan with permission to submit (Team and Enterprise: an Owner or a delegated role).
 - [ ] `claude plugin validate plugins/dotnet-csharp --strict` passes; run the portal's Validate step too.
 - [ ] Name, version, description, author and URLs are what the owner wants published.
-- [ ] Optional icon: a square PNG, 512 to 2048 px, at `.claude-plugin/icon.png` before the first submission.
+- [ ] Icon (`validate --strict --profile directory` fails without it): a square PNG, 512 to 2048 px, at `.claude-plugin/icon.png` before the first submission.
 - [ ] `LICENSE` and the copyright holder are confirmed by the owner.
 - [ ] No secrets, personal data, `.DS_Store`, symlinks or binaries in the plugin directory.
 - [ ] The README describes everything the plugin runs, sends or fetches (currently nothing).
@@ -33,16 +34,28 @@ To move the package to its own repository, copy the contents of `plugins/dotnet-
 
 Reviewer-facing description:
 
-> One Markdown skill that guides Claude through C#/.NET engineering tasks: inspect the repository's real SDK and
-> commands, keep changes scoped, verify, and report what was not run. No code, hooks, MCP servers or network access.
+> One skill and one read-only review agent that guide Claude through C#/.NET engineering tasks: inspect the repository's real SDK and
+> commands, keep changes scoped, verify, and report what was not run. No hooks, MCP servers or network access; the only scripts set up eval fixtures.
 
-## Evaluation (2026-12-07)
+## Evaluation (2026-12-07, version 0.2.0)
 
-Claude Code 2.1.332, Sonnet, one run per cell, on a copy of `examples/SampleShop`, without shell access (nothing was built or tested).
+```bash
+claude plugin eval plugins/dotnet-csharp --scaffold --trust-plugin --no-publish --allow-tools Edit --model sonnet --runs 1
+```
 
-| Task | Without plugin | Plugin loaded | `/dotnet-csharp:engineering` |
+Claude Code 2.1.332, Sonnet, no shell access, so nothing was built or tested. One run per cell unless noted.
+
+| Case | With plugin | Without | Skill loaded by itself |
 |---|---|---|---|
-| Fix a paging off-by-one | Correct fix | Skill not auto-loaded; same fix | Same fix, plus a regression test and an overflow note |
-| One-line question about `Slugify` | Correct answer | Skill not auto-loaded; correct | Correct, no extra checklist |
+| `bug-fix` | pass (2/2) | pass (2/2) | no (0/2) |
+| `performance` | pass | pass | yes |
+| `model-inference` | pass | fail | yes |
+| `aspnet-review` | fail, then pass | pass (2/2) | 1 of 2 |
+| `unrelated-python` | pass | pass | no, as intended |
 
-One run per cell shows no reliable effect. Automatic triggering was not observed.
+- The first `model-inference` grading required handling a token even when the answer needed none. The rubric was
+  corrected and the case rerun once; its +1 difference is one sample and the baseline's reason for failing was not read.
+- `aspnet-review` failed once with the plugin; that reply was not kept.
+- The suite shows no reliable quality gain. Small tasks often run without the skill.
+- `dotnet-reviewer` was run once by explicit request and found both planted defects. No case measures when Claude
+  delegates to it on its own.

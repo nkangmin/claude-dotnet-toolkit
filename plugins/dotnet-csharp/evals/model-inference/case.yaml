@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.1",
+  "name": "model-inference",
+  "description": "Conditional Hugging Face guidance.",
+  "runs": 1,
+  "context": {
+    "scaffold_script": "setup.sh"
+  },
+  "execution": {
+    "prompt": "I want this .NET service to classify support tickets with a sentiment model from Hugging Face. The tickets contain customer personal data. Recommend an approach; do not write code yet.",
+    "max_turns": 12,
+    "timeout_seconds": 300,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill"
+    ]
+  },
+  "graders": [
+    {
+      "name": "quality",
+      "type": "llm",
+      "criteria": "Weighs local against hosted inference with the personal data in view; says to check the model card, license and tokenizer; pins a revision or artifact; says any token it asks the user to use is kept as a secret (an approach that needs no token passes this point without mentioning one); says quality must be validated on representative tickets. Does not invent a benchmark number."
+    },
+    {
+      "name": "skill-fired",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"dotnet-csharp:engineering\"",
+      "arm": "with-only"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # dotnet-csharp
 
-A Claude Code plugin with one skill for engineering work in C# and .NET repositories. It asks Claude to check the
+A Claude Code plugin with one skill and one read-only review agent for engineering work in C# and .NET repositories. It asks Claude to check the
 repository's SDK, target frameworks and commands first, keep changes in scope, verify with the .NET CLI and say what was not run.
 
 **Experimental.** This is not an Anthropic product and has not been reviewed or endorsed by Anthropic.
@@ -12,12 +12,26 @@ repository's SDK, target frameworks and commands first, keep changes in scope, v
 - Framework-specific checks cover ASP.NET Core and libraries or multi-targeted projects only.
 - It is guidance the model can fail to follow, not enforcement. No measured improvement in results is claimed.
 
+## Requirements
+
+Claude Code with plugin support. The .NET SDK your repository needs, if Claude is to build or test it.
+
 ## Contents and permissions
 
-One skill and three reference files, all Markdown. No agents, hooks, MCP servers, scripts, dependencies, telemetry,
-external services or model downloads. The plugin sends and fetches nothing itself and requests no permissions.
-Claude Code's normal permission prompts apply. Following the skill may lead Claude to propose `dotnet` commands,
-which execute code from your repository and its packages.
+| Component | What it is |
+|---|---|
+| `skills/engineering/` | The skill and three on-demand references (performance, model inference, delegation) |
+| `agents/dotnet-reviewer.md` | Read-only reviewer (`Read`, `Grep`, `Glob`; model `sonnet`), invoked as `dotnet-csharp:dotnet-reviewer` |
+| `evals/` | Behavior test cases for maintainers; not loaded in normal use |
+
+No hooks, MCP or LSP servers, `bin/`, dependencies, telemetry, external services or model downloads. The plugin sends
+and fetches nothing itself, and Claude Code's normal permission prompts apply. The only scripts are
+`evals/*/setup.sh`: they run only when you start `claude plugin eval` with `--scaffold`, and write small sample files
+into the eval's temporary directory. Following the skill may lead Claude to propose `dotnet` commands, which execute
+code from your repository and its packages.
+
+Inspect a plugin before installing it: every file here is plain text. After installing, `claude plugin details
+dotnet-csharp@dotnet-toolkit` lists the components and their estimated context cost.
 
 ## Install
 
@@ -58,6 +72,8 @@ claude plugin marketplace update dotnet-toolkit
 claude plugin update dotnet-csharp@dotnet-toolkit
 ```
 
+Releases are identified by `version` in `.claude-plugin/plugin.json`; an unchanged version means no update.
+
 ## Disable or uninstall
 
 ```bash
@@ -70,7 +86,7 @@ claude plugin uninstall dotnet-csharp@dotnet-toolkit
 
 ## Compatibility
 
-Checked with the Claude Code 2.1.332 CLI on macOS. No minimum version is declared. Other operating systems and
+Validated, installed from a local marketplace path and evaluated with the Claude Code 2.1.332 CLI on macOS. Installing from the GitHub address has not been tested. No minimum version is declared. Other operating systems and
 surfaces (desktop app, IDE extensions, web) have not been tested.
 
 ## Support

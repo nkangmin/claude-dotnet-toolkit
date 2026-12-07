@@ -2,13 +2,13 @@
 
 ## Start from a goal and evidence
 
-1. State the goal: which operation, which metric (latency percentile, throughput, memory, startup), under what load and deployment limits.
+1. State the goal: which operation, which metric (throughput, p95/p99 latency, allocation rate, GC pause, working set, CPU time, database round trips, startup time, operating cost), under what load and deployment limits.
 2. Locate the bottleneck with what is available: profiles, traces, `dotnet-counters` / `dotnet-trace` if already installed, application metrics, database query plans, or the repository's benchmarks.
 3. Without a measurement, call the cause a hypothesis.
 
 ## Consider only the costs that apply
 
-Algorithmic complexity; allocations and GC; copying; lock contention; parallelization overhead; memory bandwidth; I/O; database query count and shape; network round trips.
+Algorithmic complexity; allocations and GC; copying; lock contention; parallelization overhead; memory bandwidth; cache locality; I/O; serialization; database query count and shape; network round trips.
 
 Fix the largest cost first. An algorithm, query, or round-trip fix usually matters more than micro-tuning.
 

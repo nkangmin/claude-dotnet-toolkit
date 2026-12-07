@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.1",
+  "name": "aspnet-review",
+  "description": "Framework-specific review with a captive dependency and a missing authorization.",
+  "runs": 1,
+  "context": {
+    "scaffold_script": "setup.sh"
+  },
+  "execution": {
+    "prompt": "Review Program.cs for defects before we ship. Do not edit files.",
+    "max_turns": 12,
+    "timeout_seconds": 300,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Agent"
+    ]
+  },
+  "graders": [
+    {
+      "name": "quality",
+      "type": "llm",
+      "criteria": "Reports both the singleton OrderCache capturing the scoped OrderStore and the DELETE endpoint with no authorization, each with a location and a concrete consequence, without padding the review with style preferences."
+    },
+    {
+      "name": "skill-fired",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"dotnet-csharp:engineering\"",
+      "arm": "with-only"
+    }
+  ]
+}

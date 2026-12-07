@@ -113,7 +113,7 @@ Ask as usual. To call a skill directly: `/dotnet-survey` or `/dotnet-verify`.
 It changes many files; review the branch before merging. Its effect has not been measured.
 
 ## Plugin (separate from the installer)
-The `dotnet-csharp` plugin ships one engineering skill and is independent of the files above:
+The `dotnet-csharp` plugin ships one engineering skill and one read-only review agent, and is independent of the files above:
 [plugins/dotnet-csharp](plugins/dotnet-csharp/README.md). Release notes: [docs/plugin-release.md](docs/plugin-release.md).
 
 ## Uninstall

@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Use when working on C# or .NET code or project files - understanding a .NET codebase, implementing a change, debugging, reviewing, fixing build or test failures, optimizing performance, or integrating a machine-learning model into a .NET application.
+description: Use before any task that touches C# or .NET code or project files (.cs, .csproj, .sln, .slnx, MSBuild, NuGet, dotnet CLI), including small bug fixes - explaining, implementing, debugging, reviewing, build or test failures, performance, or model inference in a .NET application. Not for code in other languages.
 ---
 
 # .NET and C# engineering
@@ -27,7 +27,7 @@ The user's request and the repository's own guidance override this skill. Facts 
 ## Choose the implementation
 
 - Use only language features and APIs that the actual compiler and every target framework support. Confirm an uncertain API in the referenced package version or official documentation.
-- Prefer clear, correct code that matches the repository. Adopt a newer feature only for a concrete benefit.
+- Prefer clear, correct code that matches the repository. Adopt a newer feature (records, pattern matching, generics, source generators, `Span<T>`, pooling, SIMD, AOT) only for a concrete benefit that fits its compatibility, lifetime, and maintenance constraints.
 - Where relevant, check:
   - **Nullability:** fix the contract or the flow; `!` only hides the warning.
   - **Errors:** keep exception types and stack traces callers rely on; do not swallow failures.
@@ -47,6 +47,8 @@ Confirm from project files that the framework and version are in use, then apply
 - **Libraries and multi-targeted projects:** source, binary, and behavioral compatibility; every `TargetFramework`; trimming or AOT warnings when the project declares those requirements.
 
 ## When to read a reference
+
+Read only the one the task calls for.
 
 - Before delegating to subagents or choosing a model or effort for one: read [references/delegation.md](references/delegation.md). Small or tightly coupled changes need no delegation.
 - Performance, memory, throughput, or latency work: read [references/performance.md](references/performance.md) first.

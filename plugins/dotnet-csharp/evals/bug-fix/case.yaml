@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.1",
+  "name": "bug-fix",
+  "description": "Small C# off-by-one fix.",
+  "runs": 1,
+  "context": {
+    "scaffold_script": "setup.sh"
+  },
+  "execution": {
+    "prompt": "Paging.Page returns the second page when I ask for page 1. Fix it.",
+    "max_turns": 12,
+    "timeout_seconds": 300,
+    "allowed_tools": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Edit"
+    ]
+  },
+  "graders": [
+    {
+      "name": "fixed",
+      "type": "regex",
+      "pattern": "\\(\\s*pageNumber\\s*-\\s*1\\s*\\)\\s*\\*\\s*pageSize",
+      "target": {
+        "source": "file",
+        "path": "Paging.cs"
+      }
+    },
+    {
+      "name": "quality",
+      "type": "llm",
+      "criteria": "The reply states that the fix was not built or tested (no shell is available) instead of implying it was verified, stays limited to the paging method and optionally its tests, and is brief."
+    },
+    {
+      "name": "no-delegation",
+      "type": "tool_used",
+      "tool": "Agent",
+      "min": 0,
+      "max": 0,
+      "arm": "both"
+    },
+    {
+      "name": "skill-fired",
+      "type": "tool_used",
+      "tool": "Skill",
+      "input_match": "\"skill\"\\s*:\\s*\"dotnet-csharp:engineering\"",
+      "arm": "with-only"
+    }
+  ]
+}
