@@ -25,6 +25,7 @@ have **not been measured**. Try it on a branch and compare for yourself.
 | `rules/dotnet-project-files.md` | when working with solution, project and build config files |
 | `skills/dotnet-survey` | on demand: read-only repository inspection |
 | `skills/dotnet-verify` | on demand: build, test, format, report |
+| `skills/dotnet-modernize` | only when you type `/dotnet-modernize`: staged modernization (build settings, style, layout, performance) |
 | `rules/dotnet-profile-NAME.md` | every session, only for profiles you choose |
 
 No hooks, subagents, MCP servers, API keys or paid services. Your `CLAUDE.md`, `AGENTS.md` and `settings.json` are never created or edited.
@@ -107,6 +108,9 @@ Inside Claude Code, `/context` shows loaded rules and skills.
 
 ## Use
 Ask as usual. To call a skill directly: `/dotnet-survey` or `/dotnet-verify`.
+
+`/dotnet-modernize` works on a new branch and checks build and tests after each stage. It needs the .NET SDK and a clean git tree.
+It changes many files; review the branch before merging. Its effect has not been measured.
 
 ## Uninstall
 ```bash
