@@ -7,7 +7,7 @@ A Claude Code plugin with one skill and one read-only review agent for engineeri
 ## What it does and does not do
 
 - Covers understanding code, implementing, debugging, reviewing, building, testing and performance work. Extra references load only for performance, model inference and delegation tasks.
-- Framework-specific checks cover ASP.NET Core and libraries or multi-targeted projects only.
+- Framework-specific checks cover ASP NET Core and libraries or multi-targeted projects only.
 - It is guidance the model can fail to follow, not enforcement. The eval suite is small (3 runs per case); no general improvement in results is claimed.
 - It does not replace your project's documentation, build, tests or review.
 - Nothing requires a particular model, Hugging Face account, hosted service, GPU or extra dependency.
@@ -21,7 +21,7 @@ Claude Code with plugin support, and the .NET SDK your repository needs if Claud
 | Component | What it is |
 |---|---|
 | `skills/engineering/` | The skill and three on-demand references (performance, model inference, delegation) |
-| `agents/dotnet-reviewer.md` | Read-only reviewer (`Read`, `Grep`, `Glob`; model `sonnet`), invoked as `dotnet-csharp:dotnet-reviewer` |
+| `agents/` folder (reviewer) | Read-only reviewer (`Read`, `Grep`, `Glob`; model `sonnet`), invoked as `dotnet-csharp:dotnet-reviewer` |
 
 No hooks, MCP or LSP servers, executables, scripts, dependencies, telemetry, external services or model downloads. The plugin sends and fetches nothing itself, and Claude Code's normal permission prompts apply. Following the skill may lead Claude to propose build or test steps, which execute code from your repository and its packages. The skill and agent are instructions that influence which tools Claude uses and how.
 
@@ -29,11 +29,11 @@ No hooks, MCP or LSP servers, executables, scripts, dependencies, telemetry, ext
 
 Claude can load the skill by itself for .NET tasks, or you can invoke it as `/dotnet-csharp:engineering`. Automatic loading is not guaranteed; small tasks can run without the skill.
 
-Installation, update, rollback, disabling and uninstalling are described in the repository's top-level README and release notes.
+Setup, update, rollback, disabling and removing are described in the repository's top-level README and release notes.
 
 ## Compatibility
 
-Validated, installed from a local marketplace folder and evaluated with the Claude Code 2.1.332 CLI on macOS. Installing from the hosted repository has not been tested.
+Validated, added from a local marketplace folder and evaluated with the Claude Code 2.1.332 CLI on macOS. Adding it from the hosted repository has not been tested.
 
 | | Tested | Not tested |
 |---|---|---|

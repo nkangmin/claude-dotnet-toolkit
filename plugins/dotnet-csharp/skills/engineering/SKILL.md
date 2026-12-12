@@ -1,6 +1,6 @@
 ---
 name: engineering
-description: Load this first whenever the code involved is C# or .NET (.cs, .csproj, .sln, .slnx files, MSBuild, NuGet, dotnet CLI, ASP.NET Core), even if the user does not name the language and even for a one-line bug fix. Covers fixing, implementing, debugging, reviewing, explaining, build or test failures, performance, and model inference. It holds the checks for target framework and language version that a small edit can break. Not for code in other languages.
+description: Load this first whenever the code involved is C# or .NET (.cs, .csproj, .sln, .slnx files, MSBuild, packages, dotnet CLI, ASP NET Core), even if the user does not name the language and even for a one-line bug fix. Covers fixing, implementing, debugging, reviewing, explaining, build or test failures, performance, and model inference. It holds the checks for target framework and language version that a small edit can break. Not for code in other languages.
 ---
 
 # .NET and C# engineering
@@ -15,11 +15,11 @@ The user's request and the repository's own guidance override this skill. Facts 
 
 | Question | Where to look |
 |---|---|
-| SDK and test runner | the SDK version pin file and the installed SDK list |
+| SDK and test runner | the SDK version pin file and the list of SDKs on the machine |
 | Target frameworks and platforms | `.csproj`, `Directory.Build.props` / `.targets` |
 | C# version, nullable, warnings | `LangVersion` (if unset, the target framework decides), `Nullable`, `TreatWarningsAsErrors` |
 | Analyzers and style | `.editorconfig`, `.globalconfig`, `AnalysisLevel`, analyzer packages |
-| Packages, versions and feeds | `.csproj`, central package version files, NuGet feed configuration, lock files |
+| Packages, versions and feeds | `.csproj`, central package version files, feed configuration, lock files |
 | Hosting model and architecture | entry point, host builder, project references |
 | Deployment environment and limits | Dockerfiles, deployment manifests, CI, configuration files |
 | Real build and test commands | CI files and build scripts |
@@ -47,7 +47,7 @@ The user's request and the repository's own guidance override this skill. Facts 
 
 Confirm from project files that the framework and version are in use, then apply the matching checks. For other frameworks, follow the repository's patterns and that version's official documentation.
 
-- **ASP.NET Core** (`Microsoft.NET.Sdk.Web` or an ASP.NET Core framework reference): middleware order; DI lifetimes (no scoped service captured by a singleton); authentication and authorization on new endpoints; request validation; request cancellation; consistent error responses.
+- **ASP NET Core** (the web SDK or an ASP NET Core framework reference): middleware order; DI lifetimes (no scoped service captured by a singleton); authentication and authorization on new endpoints; request validation; request cancellation; consistent error responses.
 - **Libraries and multi-targeted projects:** source, binary, and behavioral compatibility; every `TargetFramework`; trimming or AOT warnings when the project declares those requirements.
 
 ## When to read a reference

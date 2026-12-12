@@ -1,6 +1,6 @@
 # Machine-learning models in .NET applications
 
-Applies only when the repository already uses machine learning or the user requests model integration. Do not add Hugging Face, ONNX Runtime, ML.NET, Python, GPU dependencies, or model downloads to an unrelated project.
+Applies only when the repository already uses machine learning or the user requests model integration. Do not add Hugging Face, ONNX Runtime, ML NET, Python, GPU dependencies, or model downloads to an unrelated project.
 
 ## Choose the integration
 

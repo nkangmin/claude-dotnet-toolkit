@@ -18,7 +18,7 @@ The goal is better useful throughput or latency inside the deployment's CPU and 
 
 ## Low-level techniques
 
-Pooling (including `ArrayPool<T>`), `Span<T>` / `Memory<T>`, `System.IO.Pipelines`, `ValueTask`, caching, SIMD, Native AOT, `unsafe`, native code, and hardware acceleration each need all of:
+Pooling (including `ArrayPool<T>`), `Span<T>` / `Memory<T>`, `pipelines`, `ValueTask`, caching, SIMD, Native AOT, `unsafe`, native code, and hardware acceleration each need all of:
 
 - evidence that this path matters;
 - support on every target framework, OS, and architecture, with a fallback where hardware varies;

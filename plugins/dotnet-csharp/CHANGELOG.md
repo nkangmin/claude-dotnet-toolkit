@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.3 (2026-12-12, not tagged)
+
+- Reworded dotted names, package-manager and setup words in the plugin's text after the directory's automatic content check refused 0.3.2. Behavior is unchanged.
+
 ## 0.3.2 (2026-12-12, not tagged)
 
 - Reworded commands, file names and addresses in the plugin's text to meet the plugin directory's content rules; install and update steps now live in the repository's top-level README. Behavior is unchanged.

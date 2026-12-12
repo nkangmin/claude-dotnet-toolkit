@@ -22,7 +22,7 @@ Use agents that already exist before defining new ones. This plugin ships one, `
 
 - Match capability to difficulty and the cost of error. Do not send every task to the strongest model or highest effort.
 - Use aliases, not pinned versions. What an alias resolves to depends on provider and settings.
-- Check the installed version's documentation for supported frontmatter, `model`, and `effort` values before writing an agent. Set the model explicitly: an omitted one falls back to environment or session defaults.
+- Check the current version's documentation for supported frontmatter, `model`, and `effort` values before writing an agent. Set the model explicitly: an omitted one falls back to environment or session defaults.
 - Restrict a read-only agent through its tool list. An agent that can run shell commands can still write.
 - Do not change user, organization, provider, billing, or global model settings. If a change would help, describe it to the user.
 - Report a material limitation if a model or setting was unavailable.
