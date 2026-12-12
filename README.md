@@ -116,6 +116,20 @@ It changes many files; review the branch before merging. Its effect has not been
 The `dotnet-csharp` plugin ships one engineering skill and one read-only review agent, and is independent of the files above:
 [plugins/dotnet-csharp](plugins/dotnet-csharp/README.md). Release notes: [docs/plugin-release.md](docs/plugin-release.md).
 
+Install from this repository's marketplace:
+```bash
+claude plugin marketplace add nkangmin/claude-dotnet-toolkit
+claude plugin install dotnet-csharp@dotnet-toolkit
+```
+Update, disable or remove it:
+```bash
+claude plugin marketplace update dotnet-toolkit
+claude plugin update dotnet-csharp@dotnet-toolkit
+claude plugin disable dotnet-csharp@dotnet-toolkit
+claude plugin uninstall dotnet-csharp@dotnet-toolkit
+```
+To stop Claude from loading the skill by itself, add `Skill(dotnet-csharp:engineering)` to the deny list in your Claude Code permissions settings.
+
 ## Uninstall
 ```bash
 bash TOOLKIT/scripts/install.sh uninstall --dry-run

@@ -3,7 +3,7 @@
 ## Start from a goal and evidence
 
 1. State the goal: which operation, which metric (throughput, p95/p99 latency, allocation rate, GC pause, working set, CPU time, database round trips, startup time, operating cost), under what load and deployment limits.
-2. Locate the bottleneck with what is available: profiles, traces, `dotnet-counters` / `dotnet-trace` if already installed, application metrics, database query plans, or the repository's benchmarks.
+2. Locate the bottleneck with what is available: profiles, traces, the .NET counters and trace tools if already present, application metrics, database query plans, or the repository's benchmarks.
 3. Without a measurement, call the cause a hypothesis.
 
 ## Consider only the costs that apply

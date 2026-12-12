@@ -10,16 +10,16 @@ The user's request and the repository's own guidance override this skill. Facts 
 ## Understand before editing
 
 - Identify the requested outcome, the affected code, its callers, and the compatibility boundaries (public API, serialized data, configuration, database schema, network contracts).
-- Read what applies: `CLAUDE.md`, `AGENTS.md`, README, CONTRIBUTING, CI workflows, and `git status`. Preserve uncommitted work and unrelated files.
+- Read what applies: the project's agent instruction files, README, CONTRIBUTING, CI workflows, and `git status`. Preserve uncommitted work and unrelated files.
 - Determine what the task depends on:
 
 | Question | Where to look |
 |---|---|
-| SDK and test runner | `global.json`, `dotnet --version`, `dotnet --list-sdks` |
+| SDK and test runner | the SDK version pin file and the installed SDK list |
 | Target frameworks and platforms | `.csproj`, `Directory.Build.props` / `.targets` |
 | C# version, nullable, warnings | `LangVersion` (if unset, the target framework decides), `Nullable`, `TreatWarningsAsErrors` |
 | Analyzers and style | `.editorconfig`, `.globalconfig`, `AnalysisLevel`, analyzer packages |
-| Packages, versions and feeds | `.csproj`, `Directory.Packages.props`, `NuGet.config`, `packages.lock.json` |
+| Packages, versions and feeds | `.csproj`, central package version files, NuGet feed configuration, lock files |
 | Hosting model and architecture | entry point, host builder, project references |
 | Deployment environment and limits | Dockerfiles, deployment manifests, CI, configuration files |
 | Real build and test commands | CI files and build scripts |
@@ -68,10 +68,10 @@ Report findings with `file:line` and a concrete failure case, most severe first.
 
 ## Verify and report
 
-- `dotnet restore`, `build`, `test`, and `format` can execute repository and package code. Ask first if the repository may be untrusted.
-- Use the commands from CI or scripts; fall back to `dotnet build` and `dotnet test` on the affected project. Widen when shared code changed.
+- Restore, build, test and format steps can execute repository and package code. Ask first if the repository may be untrusted.
+- Use the commands from CI or scripts; fall back to a build and test run of the affected project. Widen when shared code changed.
 - Add or update tests when needed to protect changed behavior.
 - A test filter that matches nothing is not a pass: read the executed and skipped counts. A pass on one target framework says nothing about the others.
-- Run `dotnet format` with `--verify-no-changes` unless rewriting files is intended.
+- Run the formatter in verify-only mode unless rewriting files is intended.
 - Review the final diff for unrelated edits, generated files, secrets, and compatibility breaks.
 - Report what changed, which commands ran and their results, and what was not run and why. If the SDK or a workload is missing, say the change is unverified.

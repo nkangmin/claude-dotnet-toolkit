@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 (2026-12-12, not tagged)
+
+- Reworded commands, file names and addresses in the plugin's text to meet the plugin directory's content rules; install and update steps now live in the repository's top-level README. Behavior is unchanged.
+
 ## 0.3.1 (2026-12-08, not tagged)
 
 - Moved the eval cases and their setup scripts out of the plugin folder, which the plugin directory requires.
