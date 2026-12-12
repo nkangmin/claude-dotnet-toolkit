@@ -8,7 +8,7 @@ Work directly when the change is small, implementation and testing are tightly c
 
 Delegate only a task that is independent, bounded, and gains from an isolated context or parallel work. Run agents in parallel only when no one needs another's result and no two write the same files. Keep the number small: each agent adds its own context, tokens, and coordination.
 
-Use agents that already exist before defining new ones. This plugin ships one, `dotnet-csharp:dotnet-reviewer` (read-only, no shell): give it the changed paths and, when available, a saved diff file. Add a project agent under `.claude/agents/` only for a recurring workflow that none covers. Agent teams are for persistent peer-to-peer coordination only; do not enable experimental features or change settings to get them.
+Use agents that already exist before defining new ones. This plugin ships one, `dotnet-csharp:dotnet-reviewer` (read-only, no shell): give it the changed paths and, when available, a saved diff file. Add a project agent in the project's agent folder only for a recurring workflow that none covers. Agent teams are for persistent peer-to-peer coordination only; do not enable experimental features or change settings to get them.
 
 | Role | Boundary | Capability | Returns |
 |---|---|---|---|

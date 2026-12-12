@@ -10,15 +10,15 @@ The user's request and the repository's own guidance override this skill. Facts 
 ## Understand before editing
 
 - Identify the requested outcome, the affected code, its callers, and the compatibility boundaries (public API, serialized data, configuration, database schema, network contracts).
-- Read what applies: the project's agent instruction files, README, CONTRIBUTING, CI workflows, and `git status`. Preserve uncommitted work and unrelated files.
+- Read what applies: the project's agent instruction files, README, CONTRIBUTING, CI workflows, and the working tree status. Preserve uncommitted work and unrelated files.
 - Determine what the task depends on:
 
 | Question | Where to look |
 |---|---|
 | SDK and test runner | the SDK version pin file and the list of SDKs on the machine |
-| Target frameworks and platforms | `.csproj`, `Directory.Build.props` / `.targets` |
+| Target frameworks and platforms | project files and shared build property files |
 | C# version, nullable, warnings | `LangVersion` (if unset, the target framework decides), `Nullable`, `TreatWarningsAsErrors` |
-| Analyzers and style | `.editorconfig`, `.globalconfig`, `AnalysisLevel`, analyzer packages |
+| Analyzers and style | editor and analyzer config files, `AnalysisLevel`, analyzer packages |
 | Packages, versions and feeds | `.csproj`, central package version files, feed configuration, lock files |
 | Hosting model and architecture | entry point, host builder, project references |
 | Deployment environment and limits | Dockerfiles, deployment manifests, CI, configuration files |

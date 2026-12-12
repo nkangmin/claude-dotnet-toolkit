@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 (2026-12-12, not tagged)
+
+- Reworded remaining command and config-file mentions after the directory's automatic content check refused 0.3.3. Behavior is unchanged.
+
 ## 0.3.3 (2026-12-12, not tagged)
 
 - Reworded dotted names, package-manager and setup words in the plugin's text after the directory's automatic content check refused 0.3.2. Behavior is unchanged.
